@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Track Shipment - Century Cargo Movers{% endblock %}
+{% block content %}
+<!-- Page Header Start -->
+    <div class="container-fluid page-header py-5" style="margin-bottom: 6rem;">
+        <div class="container py-5">
+            <h1 class="display-3 text-white mb-3 animated slideInDown">Track Shipment</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a class="text-white" href="{% url 'home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Track Shipment</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Tracking Start -->
+    <div class="container-fluid overflow-hidden py-5 px-lg-0">
+        <div class="container contact-page py-5 px-lg-0">
+            <div class="row g-5 mx-lg-0">
+                <div class="col-md-6 contact-form wow fadeIn" data-wow-delay="0.1s">
+                    <h6 class="text-secondary text-uppercase">Shipment Status</h6>
+                    <h1 class="mb-4">Track Your Shipment</h1>
+                    <p class="mb-4">Enter your tracking ID to view the latest demo shipment status, route, and delivery estimate.</p>
+                    <div class="bg-light p-4">
+                        <form id="trackingForm">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="trackingId" placeholder="Tracking ID" required autocomplete="off">
+                                <label for="trackingId">Tracking ID</label>
+                            </div>
+                            <button class="btn btn-primary w-100 py-3" type="submit">Track Shipment</button>
+                        </form>
+                        <div id="trackingError" class="alert alert-warning mt-4 mb-0 d-none" role="alert" aria-live="polite">We couldn't find that Tracking ID. Please check it and try again.</div>
+                    </div>
+                    <div id="trackingResult" class="card bg-light border-0 mt-4 d-none" aria-live="polite">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+                                <div><h4 class="mb-1">Tracking ID <span id="resultTrackingId"></span></h4><p class="mb-0 text-secondary">Current status</p></div>
+                                <span id="resultStatus" class="badge bg-primary p-2"></span>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-6"><p class="text-secondary mb-1">Origin</p><h6 id="resultOrigin" class="mb-0"></h6></div>
+                                <div class="col-sm-6"><p class="text-secondary mb-1">Destination</p><h6 id="resultDestination" class="mb-0"></h6></div>
+                                <div class="col-12"><p class="text-secondary mb-1">Estimated delivery</p><h6 id="resultDelivery" class="mb-0"></h6></div>
+                            </div>
+                            <h5 class="mb-3">Shipment timeline</h5>
+                            <ol id="trackingTimeline" class="list-group list-group-numbered">
+                                <li class="list-group-item d-flex justify-content-between align-items-center"><span>Booked</span><span class="badge"></span></li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center"><span>Picked Up</span><span class="badge"></span></li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center"><span>In Transit</span><span class="badge"></span></li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center"><span>Out for Delivery</span><span class="badge"></span></li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center"><span>Delivered</span><span class="badge"></span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pe-lg-0 wow fadeInRight" data-wow-delay="0.1s">
+                    <div class="bg-light p-5 h-100">
+                        <i class="fa fa-shipping-fast fa-3x text-primary mb-4"></i>
+                        <h3 class="mb-3">Stay Informed at Every Step</h3>
+                        <p class="mb-4">Follow your shipment from booking through final delivery. The tracking examples below are for this website demo.</p>
+                        <div class="d-flex align-items-center mb-3"><i class="fa fa-box text-primary me-3"></i><span>CCM1001 — Mumbai to Pune, in transit</span></div>
+                        <div class="d-flex align-items-center"><i class="fa fa-check-circle text-primary me-3"></i><span>CCM1002 — Delhi to Jaipur, delivered</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tracking End -->
+{% endblock %}
