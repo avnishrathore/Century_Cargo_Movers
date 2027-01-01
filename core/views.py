@@ -1,4 +1,8 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+from accounts.views import book_cargo, login_view as login, logout_view, register
+
+from .forms import ContactMessageForm
 
 
 def home(request):
@@ -13,8 +17,21 @@ def service(request):
     return render(request, 'service.html')
 
 
+def service_areas(request):
+    return render(request, 'service_areas.html')
+
+
 def contact(request):
-    return render(request, 'contact.html')
+    if request.method == 'POST':
+        form = ContactMessageForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Your message has been sent successfully!')
+            return redirect('contact')
+    else:
+        form = ContactMessageForm()
+
+    return render(request, 'contact.html', {'form': form})
 
 
 def quote(request):
@@ -23,14 +40,6 @@ def quote(request):
 
 def track(request):
     return render(request, 'track.html')
-
-
-def login(request):
-    return render(request, 'login.html')
-
-
-def register(request):
-    return render(request, 'register.html')
 
 
 def pricing(request):

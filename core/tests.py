@@ -17,10 +17,13 @@ class CoreRouteTests(TestCase):
         for route_name in (
             'accounts:index', 'customers:index', 'transport_requests:index',
             'quotations:index', 'bookings:index', 'shipments:index',
-            'administration:index',
         ):
             with self.subTest(route_name=route_name):
                 response = self.client.get(reverse(route_name))
                 self.assertEqual(response.status_code, 200)
+
+    def test_administration_route_requires_authentication(self):
+        response = self.client.get(reverse('administration:index'))
+        self.assertEqual(response.status_code, 302)
 
 # Create your tests here.

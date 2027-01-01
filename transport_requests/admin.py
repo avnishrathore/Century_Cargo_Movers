@@ -1,3 +1,4 @@
 from django.contrib import admin
+from .models import TransportRequest
 
-# Register your models here.
+admin.site.register(TransportRequest)
